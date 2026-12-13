@@ -21,7 +21,7 @@
     l35: [[1, fig('devsec', 'DevSecOps')]]
   };
   for (const l of COURSE.chapters.flatMap(c => c.lessons)) {
-    const extra = M[l.id] || [];
+    const extra = [...(M[l.id] || []), ...Photos.inline(l.id).map(([i, n]) => [i, { t: 'photo', n }])];
     l.blocks = l.blocks.flatMap((b, i) => [b, ...extra.filter(x => x[0] === i + 1).map(x => x[1])]);
   }
 })();

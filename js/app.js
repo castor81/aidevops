@@ -18,6 +18,7 @@
       html += `<h2>${esc(c.title)}</h2><ol>` + c.lessons.map(l =>
         `<li><button data-go="${l.id}" class="${cur === l.id ? 'on' : ''}" ${cur === l.id ? 'aria-current="page"' : ''}><span class="dot ${isDone(l.id) ? 'done' : ''}">${isDone(l.id) ? '✓' : ''}</span>${esc(l.title)}${isDone(l.id) ? '<span class="sr"> (teljesítve)</span>' : ''}</button></li>`).join('') + '</ol>';
     }
+    html += '<button data-go="kepek">Képjegyzék</button>';
     $('#side').innerHTML = html;
     const pct = Math.round(100 * state.d.length / lessons.length);
     $('#bar').value = pct; $('#pct').textContent = pct + '%';
@@ -34,6 +35,7 @@
       case 'cards': return `<div class="cards">${b.v.map(([hu, en, d, ex]) => `<details class="card"><summary>${Art.icon(hu)}<b>${md(hu)}</b><small lang="en">${esc(en)}</small></summary><p>${md(d)}</p><p class="ex"><span>Példa</span> ${md(ex)}</p></details>`).join('')}</div>`;
       case 'acc': return `<div class="acc">${b.v.map(([t, d]) => `<details><summary>${md(t)}</summary><p>${md(d)}</p></details>`).join('')}</div>`;
       case 'extra': return `<details class="extra"><summary>Érdekességként: ${esc(b.title)} (nem számonkért)</summary><pre>${esc(b.code)}</pre></details>`;
+      case 'photo': return Photos.figure(b.n);
       case 'fig': return Art.figure(b.id, b.caption);
       case 'video': return `<div class="video"><button type="button" data-video="${b.id}" data-title="${esc(b.title)}" aria-label="Videó indítása: ${esc(b.title)}"><i aria-hidden="true">▶</i><b lang="en">${esc(b.title)}</b><small>Kattintásra töltődik be a YouTube-ról</small></button><p>${esc(b.about)} <em>Angol nyelvű, kiegészítő anyag.</em></p><p class="src">Forrás: ${esc(b.channel)}, YouTube – <a href="https://www.youtube.com/watch?v=${b.id}" target="_blank" rel="noopener">youtube.com/watch?v=${b.id}</a></p></div>`;
       case 'q': {
@@ -46,17 +48,18 @@
 
   function home() {
     const next = lessons.find(l => l.id === state.l && !isDone(l.id)) || lessons.find(l => !isDone(l.id));
-    return `<section class="hero glass"><p class="kicker">Digitális tananyag</p><h1>MI és DevOps alapok</h1>
+    return `<section class="hero glass home"><img class="bg" src="${Photos.src('racks')}" alt=""><p class="kicker">Digitális tananyag</p><h1>MI és DevOps alapok</h1>
       <p>Előzetes informatikai ismeret nélkül is követhető. Haladjon a leckéken fentről lefelé, nyissa ki a kártyákat, és válaszoljon az ellenőrző kérdésekre.</p>
       <p class="muted">${state.d.length} / ${lessons.length} lecke teljesítve</p>
       <button class="primary" data-go="${next ? next.id : lessons[0].id}">${!next ? 'Újraolvasás' : state.d.length ? 'Folytatás' : 'Kezdés'}</button></section>
-      <div class="chapters">${COURSE.chapters.map(c => `<button class="glass chapter" data-go="${c.lessons[0].id}"><b>${esc(c.short)}</b><span>${c.lessons.filter(l => isDone(l.id)).length} / ${c.lessons.length} lecke</span></button>`).join('')}</div>`;
+      <div class="chapters">${COURSE.chapters.map(c => `<button class="glass chapter" data-go="${c.lessons[0].id}"><img src="${Photos.src(Photos.hero(c.lessons[0].id))}" alt=""><b>${esc(c.short)}</b><span>${c.lessons.filter(l => isDone(l.id)).length} / ${c.lessons.length} lecke</span></button>`).join('')}</div>
+      <p class="homefoot"><button data-go="kepek">Képjegyzék és források</button></p>`;
   }
 
   function lesson(l) {
     const i = lessons.findIndex(x => x.id === l.id), prev = lessons[i - 1];
     return `<article><header class="lhead"><p class="kicker">${esc(l.chapter.title)}</p><h1>${esc(l.title)}</h1></header>
-      ${Art.hero(l.id)}
+      ${Photos.hero(l.id) ? Photos.figure(Photos.hero(l.id), 'photo lead') : Art.hero(l.id)}
       ${l.audio ? `<audio controls preload="none" src="${esc(l.audio)}"></audio>` : ''}
       <section class="glass block goals"><h3>A lecke végére képes lesz…</h3><ul>${l.goals.map(g => `<li>${md(g)}</li>`).join('')}</ul></section>
       ${l.blocks.map((b, k) => `<section class="glass block">${block(b, k)}</section>`).join('')}
@@ -74,7 +77,7 @@
   function show(id) {
     const l = lessons.find(x => x.id === id);
     cur = l ? l.id : null; solved.clear();
-    $('#main').innerHTML = l ? lesson(l) : home();
+    $('#main').innerHTML = l ? lesson(l) : id === 'kepek' ? Photos.list() : home();
     if (l) { state.l = l.id; persist(); }
     nav(); gate();
     document.body.classList.remove('menuopen'); $('#menu').setAttribute('aria-expanded', 'false');

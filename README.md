@@ -1,6 +1,6 @@
 # MI és DevOps alapok – digitális tananyag
 
-Verzió: **v0.2** (2026-12-13) · prototípus
+Verzió: **v0.3** (2026-12-13) · prototípus
 
 Sorrend: AI-alapok bevezető → 1. Generatív MI (50 fogalom) → 2. MI-alkalmazás felépítése → 3. DevOps.
 
@@ -9,3 +9,4 @@ Sorrend: AI-alapok bevezető → 1. Generatív MI (50 fogalom) → 2. MI-alkalma
 - Haladás: leckénként; teljesítés az ellenőrző kérdések helyes megválaszolásával. Pontszám: az első próbálkozások aránya.
 - Hang: `assets/audio/<lecke-id>.mp3` + a leckében `audio:` mező.
 - v0.2: saját SVG ábrák (`js/figures.js`), YouTube-videók kattintásra (`js/media.js`, internet kell).
+- v0.3: 18 Wikimedia Commons fotó (`assets/photos`, adatok: `js/photos.js`), képjegyzék a tananyagban.
