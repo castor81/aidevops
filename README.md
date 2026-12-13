@@ -1,0 +1,10 @@
+# MI és DevOps alapok – digitális tananyag
+
+Verzió: **v0.1** (2026-12-13) · prototípus
+
+Sorrend: AI-alapok bevezető → 1. Generatív MI (50 fogalom) → 2. MI-alkalmazás felépítése → 3. DevOps.
+
+- Webes próba: statikus oldal (Vercel), belépés `test` / `test` (csak bemutató célú, nem védelem).
+- ILIAS: `python3 scripts/build_scorm.py` → `dist/…zip`, SCORM 1.2 tananyagként importálható. LMS-ben nincs belépő képernyő.
+- Haladás: leckénként; teljesítés az ellenőrző kérdések helyes megválaszolásával. Pontszám: az első próbálkozások aránya.
+- Hang: `assets/audio/<lecke-id>.mp3` + a leckében `audio:` mező.

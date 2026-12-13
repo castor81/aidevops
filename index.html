@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>MI és DevOps alapok – digitális tananyag</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked">
+<div id="bg" aria-hidden="true"><i></i><i></i><i></i><div class="pattern"></div></div>
+
+<section id="login">
+  <figure id="quote"><blockquote>Kezdjük az alapoknál: érteni, mielőtt használjuk.</blockquote><figcaption><b>MI és DevOps alapok</b><span>Digitális tananyag kezdőknek</span></figcaption></figure>
+  <form id="loginForm" class="glass" autocomplete="off">
+    <img src="assets/logo-hm.png" alt="Honvédelmi Minisztérium">
+    <img src="assets/logo-mh.png" alt="Magyar Honvédség">
+    <h1>MI és DevOps alapok</h1>
+    <p class="sub">Digitális tananyag</p>
+    <label for="lu">Felhasználónév</label><input id="lu" required>
+    <label for="lp">Jelszó</label><input id="lp" type="password" required>
+    <p id="loginError" role="alert"></p>
+    <button class="primary">Belépés</button>
+    <p class="testnote">Prototípus, tesztkörnyezet. Belépés: <b>test</b> / <b>test</b>. Valódi jelszót ne adj meg.</p>
+  </form>
+</section>
+
+<div id="app">
+  <nav id="side" class="glass" aria-label="Tartalomjegyzék"></nav>
+  <div id="stage">
+    <header id="top" class="glass">
+      <button id="menu" aria-controls="side" aria-expanded="false">☰ Tartalom</button>
+      <div class="title"><b>MI és DevOps alapok</b> <small id="ver"></small></div>
+      <div class="prog"><progress id="bar" max="100" value="0" aria-label="Előrehaladás"></progress><span id="pct">0%</span></div>
+      <button id="logout">Kilépés</button>
+    </header>
+    <main id="main" tabindex="-1"></main>
+  </div>
+</div>
+
+<script src="js/mode.js"></script>
+<script src="js/course.js"></script>
+<script src="content/00-alapok.js"></script>
+<script src="content/01-genai.js"></script>
+<script src="content/02-app.js"></script>
+<script src="content/03-devops.js"></script>
+<script src="js/scorm.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
