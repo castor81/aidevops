@@ -34,7 +34,7 @@ body.locked #login{display:flex}body.locked #app,body.locked #bg{display:none}
 #side button.on{background:var(--sand);color:#2b291f}
 .dot{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--khaki);display:grid;place-items:center;font-size:11px}.dot.done{background:var(--gold);border-color:var(--gold);color:#1b1708}
 #stage{flex:1;min-width:0;max-width:900px;margin:0 auto}
-#top{position:sticky;top:8px;z-index:3;display:flex;gap:12px;align-items:center;padding:10px 16px;background:rgba(35,33,26,.94);margin-bottom:18px}
+#top{position:sticky;top:8px;z-index:3;display:flex;gap:12px;align-items:center;padding:10px 16px;background:#2b291f;margin-bottom:18px}
 #top small{color:var(--muted)}#top .title{flex:1}.prog{display:flex;gap:8px;align-items:center;font-size:13px}
 progress{width:140px;height:8px;appearance:none;border:0;border-radius:9px;overflow:hidden;background:rgba(228,223,202,.18)}progress::-webkit-progress-bar{background:rgba(228,223,202,.18)}progress::-webkit-progress-value{background:var(--gold-t)}progress::-moz-progress-bar{background:var(--gold-t)}
 #menu{display:none}
