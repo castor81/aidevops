@@ -84,3 +84,4 @@ thead{position:absolute;left:-999vw}tbody tr{display:block;border-bottom:2px sol
 .credits{list-style:none;padding:0;display:grid;gap:10px}.credits li{display:flex;gap:12px;padding:10px;border-radius:14px}.credits img{width:96px;height:68px;object-fit:cover;border-radius:8px;flex:none}
 .credits div{min-width:0;font-size:12px;overflow-wrap:anywhere}.credits span{display:block;color:var(--muted);margin-top:4px}
 .chapter img,.photo img[src$="robot.jpg"]{object-position:50% 25%}
+.narr{display:grid;gap:8px;padding:12px 14px;margin-bottom:18px;border-radius:16px}.narr span{font-size:13px;color:var(--gold-t);text-transform:uppercase;letter-spacing:.06em}.narr audio{width:100%;height:42px}

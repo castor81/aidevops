@@ -59,8 +59,8 @@
   function lesson(l) {
     const i = lessons.findIndex(x => x.id === l.id), prev = lessons[i - 1];
     return `<article><header class="lhead"><p class="kicker">${esc(l.chapter.title)}</p><h1>${esc(l.title)}</h1></header>
+      ${l.audio ? `<div class="narr glass"><span>Narráció meghallgatása</span><audio controls preload="metadata" src="${esc(l.audio)}" aria-label="A lecke narrációja"></audio></div>` : ''}
       ${Photos.hero(l.id) ? Photos.figure(Photos.hero(l.id), 'photo lead') : Art.hero(l.id)}
-      ${l.audio ? `<audio controls preload="none" src="${esc(l.audio)}"></audio>` : ''}
       <section class="glass block goals"><h3>A lecke végére képes lesz…</h3><ul>${l.goals.map(g => `<li>${md(g)}</li>`).join('')}</ul></section>
       ${l.blocks.map((b, k) => `<section class="glass block">${block(b, k)}</section>`).join('')}
       <footer class="lfoot">${prev ? `<button data-go="${prev.id}">← Előző</button>` : '<span></span>'}<span id="hint" class="muted"></span><button class="primary" id="next">${lessons[i + 1] ? 'Lecke kész, tovább →' : 'Tananyag befejezése'}</button></footer></article>`;
@@ -109,6 +109,7 @@
     if ('go' in t.dataset) return show(t.dataset.go);
     if ('a' in t.dataset) return answer(t);
     if (t.dataset.video) {
+      document.querySelectorAll('audio').forEach(x => x.pause());
       const f = document.createElement('iframe');
       f.src = `https://www.youtube-nocookie.com/embed/${t.dataset.video}?autoplay=1&cc_load_policy=1&hl=hu&rel=0`;
       f.title = t.dataset.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
