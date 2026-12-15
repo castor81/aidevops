@@ -1,5 +1,5 @@
 /* Tananyag-modell és blokktípusok. A leckéhez hang: audio: 'assets/audio/<lecke-id>.mp3' */
-const COURSE = { version: 'v0.5', date: '2026-12-14', chapters: [] };
+const COURSE = { version: 'v0.6', date: '2026-12-15', chapters: [] };
 const h = t => ({ t: 'h', v: t });
 const p = t => ({ t: 'p', v: t });
 const ul = v => ({ t: 'ul', v });

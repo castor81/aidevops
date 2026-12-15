@@ -46,12 +46,16 @@
     return '';
   }
 
+  const AK = 'aidevops-autonarr';
+  const autoOn = () => { try { return localStorage.getItem(AK) === '1'; } catch (e) { return false; } };
+  const setAuto = v => { try { localStorage.setItem(AK, v ? '1' : '0'); } catch (e) {} };
   function home() {
     const next = lessons.find(l => l.id === state.l && !isDone(l.id)) || lessons.find(l => !isDone(l.id));
     return `<section class="hero glass home"><img class="bg" src="${Photos.src('racks')}" alt=""><p class="kicker">Digitális tananyag</p><h1>MI és DevOps alapok</h1>
       <p>Előzetes informatikai ismeret nélkül is követhető. Haladjon a leckéken fentről lefelé, nyissa ki a kártyákat, és válaszoljon az ellenőrző kérdésekre.</p>
       <p class="muted">${state.d.length} / ${lessons.length} lecke teljesítve</p>
-      <button class="primary" data-go="${next ? next.id : lessons[0].id}">${!next ? 'Újraolvasás' : state.d.length ? 'Folytatás' : 'Kezdés'}</button></section>
+      <button class="primary" data-go="${next ? next.id : lessons[0].id}">${!next ? 'Újraolvasás' : state.d.length ? 'Folytatás' : 'Kezdés'}</button>
+      <label class="autonarr"><input type="checkbox" id="autonarr" role="switch" ${autoOn() ? 'checked' : ''}><i aria-hidden="true"></i><span>Automatikus narráció<small>A lecke megnyitásakor magától elindul a hang.</small></span></label></section>
       <div class="chapters">${COURSE.chapters.map(c => `<button class="glass chapter" data-go="${c.lessons[0].id}"><img src="${Photos.src(Photos.hero(c.lessons[0].id))}" alt=""><b>${esc(c.short)}</b><span>${c.lessons.filter(l => isDone(l.id)).length} / ${c.lessons.length} lecke</span></button>`).join('')}</div>
       <p class="homefoot"><button data-go="kepek">Képjegyzék és források</button></p>`;
   }
@@ -83,6 +87,8 @@
     document.body.classList.remove('menuopen'); $('#menu').setAttribute('aria-expanded', 'false');
     window.scrollTo(0, 0); $('#main').focus({ preventScroll: true });
     reveal();
+    const au = document.querySelector('.narr audio');
+    if (au && autoOn()) au.play().catch(() => {});
   }
 
   function reveal() {
@@ -104,9 +110,10 @@
   }
 
   document.addEventListener('click', e => {
-    const t = e.target.closest('button');
+    const t = e.target.closest('button, #autonarr');
     if (!t) return;
     if ('go' in t.dataset) return show(t.dataset.go);
+    if (t.id === 'autonarr') { setAuto(t.checked); if (t.checked) { const m = document.querySelector('.narr audio'); if (m) m.play().catch(() => {}); } return; }
     if ('a' in t.dataset) return answer(t);
     if (t.dataset.video) {
       document.querySelectorAll('audio').forEach(x => x.pause());

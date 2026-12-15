@@ -85,3 +85,8 @@ thead{position:absolute;left:-999vw}tbody tr{display:block;border-bottom:2px sol
 .credits div{min-width:0;font-size:12px;overflow-wrap:anywhere}.credits span{display:block;color:var(--muted);margin-top:4px}
 .chapter img,.photo img[src$="robot.jpg"]{object-position:50% 25%}
 .narr{display:grid;gap:8px;padding:12px 14px;margin-bottom:18px;border-radius:16px}.narr span{font-size:13px;color:var(--gold-t);text-transform:uppercase;letter-spacing:.06em}.narr audio{width:100%;height:42px}
+.autonarr{display:flex;gap:12px;align-items:center;margin-top:18px;cursor:pointer;max-width:420px}.autonarr input{position:absolute;opacity:0}
+.autonarr i{flex:none;width:46px;height:26px;border-radius:13px;background:#4a4636;border:1px solid var(--line);position:relative;transition:background .2s}
+.autonarr i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--sand);transition:transform .2s}
+.autonarr input:checked+i{background:var(--gold)}.autonarr input:checked+i::after{transform:translateX(20px);background:#1b1708}
+.autonarr input:focus-visible+i{outline:2px solid var(--gold-t);outline-offset:3px}.autonarr small{display:block;color:var(--muted);font-size:12px}
