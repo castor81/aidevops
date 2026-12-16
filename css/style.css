@@ -17,15 +17,6 @@ button,input{font:inherit;color:inherit;border:1px solid var(--line);border-radi
 button{cursor:pointer}button:hover:not(:disabled){border-color:var(--khaki)}button:disabled{cursor:default}:focus-visible{outline:2px solid var(--gold-t);outline-offset:2px}#main:focus{outline:none}
 button.primary{background:var(--gold);border-color:var(--gold);color:#1b1708;font-weight:600}button.primary:disabled{opacity:.45}
 
-#login{position:fixed;inset:0;z-index:10;display:none;overflow:auto;padding:24px;gap:4vw;background:linear-gradient(90deg,rgba(14,14,10,.72),rgba(14,14,10,.3) 55%,rgba(14,14,10,.55)),url(../assets/login.jpg) center/cover}
-body.locked #login{display:flex}body.locked #app,body.locked #bg{display:none}
-#quote{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;margin:0;text-shadow:0 2px 18px rgba(0,0,0,.85)}
-#quote blockquote{margin:0;max-width:18em;font-family:"Playfair Display",Georgia,serif;font-size:clamp(20px,2.7vw,36px);line-height:1.4}
-#quote figcaption{margin-top:22px;padding-top:14px;border-top:2px solid var(--gold)}#quote b{display:block;color:var(--sand)}#quote span{font-size:13px;color:var(--muted)}
-#loginForm{flex:none;width:min(400px,100%);margin:auto 3vw auto 0;padding:30px 32px;display:grid;grid-template-columns:1fr 1fr;column-gap:16px;backdrop-filter:blur(18px);background:linear-gradient(160deg,rgba(100,93,69,.34),rgba(38,42,61,.3))}
-#loginForm>*{grid-column:1/-1}#loginForm img{grid-column:auto;height:84px;max-width:100%;object-fit:contain;justify-self:center;margin-bottom:14px}
-#loginForm h1{font-size:28px;margin:0;text-align:center}.sub{margin:0 0 14px;text-align:center;color:var(--sand)}#loginForm label{margin-top:8px;color:var(--sand)}
-#loginForm .primary{margin-top:4px}#loginError{color:#ffc4b6;margin:6px 0;min-height:1.5em}.testnote{font-size:12px;color:var(--sand);text-align:center;margin:14px 0 0}
 
 #app{display:flex;gap:18px;padding:18px;align-items:flex-start}
 #side{position:sticky;top:18px;width:300px;flex:none;max-height:calc(100vh - 36px);overflow:auto;padding:14px;font-size:14px}
@@ -57,7 +48,7 @@ details{border:1px solid var(--line);border-radius:14px;padding:10px 14px;backgr
 .quiz button.right{border-color:var(--ok);background:rgba(184,207,138,.18)}.quiz button.wrong{border-color:var(--red-t);background:rgba(229,154,136,.16)}.fb p{margin:6px 0 0}.ok{color:var(--ok)}.no{color:var(--red-t)}
 .lfoot{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-bottom:40px}
 
-@media(max-width:860px){#login{flex-direction:column;padding:14px;gap:14px}#quote{display:none}#loginForm{margin:auto;width:min(400px,100%);padding:24px 20px}#top .title b,#top .title small{display:none}#logout{padding:6px 10px}#app{display:block;padding:10px}#menu{display:block}#side{display:none}
+@media(max-width:860px){#top .title b,#top .title small{display:none}#app{display:block;padding:10px}#menu{display:block}#side{display:none}
 body.menuopen #side{display:block;position:fixed;inset:72px 10px 10px;width:auto;max-height:none;z-index:4;background:#2b291f}
 progress{width:80px}.block{padding:18px}.hero{padding:22px}.hero h1,.lhead h1{font-size:28px}
 thead{position:absolute;left:-999vw}tbody tr{display:block;border-bottom:2px solid var(--khaki);padding:6px 0}tbody th,td{display:block;border:0;padding:3px 0}td::before{content:attr(data-h) ": ";color:var(--muted)}}

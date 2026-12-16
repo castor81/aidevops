@@ -129,18 +129,8 @@
       const i = lessons.findIndex(x => x.id === cur);
       return show(lessons[i + 1] ? lessons[i + 1].id : '');
     }
-    if (t.id === 'logout') { try { sessionStorage.removeItem('aidevops-login'); } catch {} location.reload(); }
   });
 
-  const unlock = () => { document.body.classList.remove('locked'); show(''); };
   $('#ver').textContent = `${COURSE.version} · ${COURSE.date}`;
-  $('#loginForm').addEventListener('submit', e => {
-    e.preventDefault();
-    if ($('#lu').value.trim() === 'test' && $('#lp').value === 'test') { try { sessionStorage.setItem('aidevops-login', '1'); } catch {} unlock(); }
-    else $('#loginError').textContent = 'Hibás felhasználónév vagy jelszó.';
-  });
-  let logged = false;
-  try { logged = sessionStorage.getItem('aidevops-login') === '1'; } catch {}
-  if (SCORM_BUILD) { $('#logout').hidden = true; unlock(); } // LMS-ben a keretrendszer azonosít
-  else if (logged) unlock();
+  show('');
 })();
